@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,102 +6,232 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#651F30">
   <meta name="description" content="Nuestra boda: un día especial para celebrar el amor.">
+
   <title>Nuestra boda | Invitación</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
+
+  <!-- =====================================
+       ENCABEZADO Y REPRODUCTOR MUSICAL
+  ===================================== -->
+
   <header class="site-header">
 
-<!-- INICIALES Y REPRODUCTOR MUSICAL -->
-<div class="header-brand-music">
+    <div class="header-brand-music">
 
-  <a class="brand" href="#inicio" aria-label="Ir al inicio">
-    <span data-initials>A & R</span>
-  </a>
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span data-initials>A & R</span>
+      </a>
 
-  <div class="music-control" id="music-control">
+      <div class="music-control" id="music-control">
 
-    <!-- Botón Play / Pausa -->
+        <button
+          type="button"
+          id="music-toggle"
+          class="music-toggle"
+          aria-label="Reproducir música"
+          aria-pressed="false"
+          title="Reproducir música"
+        >
+
+          <svg
+            class="music-icon-play"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M7 4.5v15l12-7.5z"/>
+          </svg>
+
+          <svg
+            class="music-icon-pause"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+          </svg>
+
+        </button>
+
+        <span class="music-equalizer" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- ARCHIVO DE AUDIO -->
+
+    <audio id="wedding-audio" preload="none" loop>
+      <source src="audio/cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
     <button
+      class="menu-toggle"
       type="button"
-      id="music-toggle"
-      class="music-toggle"
-      aria-label="Reproducir música"
-      aria-pressed="false"
-      title="Reproducir música"
+      aria-label="Abrir menú"
+      aria-controls="main-nav"
+      aria-expanded="false"
+    >☰</button>
+
+    <nav
+      id="main-nav"
+      class="main-nav"
+      aria-label="Navegación principal"
     >
-      <svg class="music-icon-play" viewBox="0 0 24 24"
-           aria-hidden="true">
-        <path d="M7 4.5v15l12-7.5z"/>
-      </svg>
-
-      <svg class="music-icon-pause" viewBox="0 0 24 24"
-           aria-hidden="true">
-        <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
-      </svg>
-    </button>
-
-    <!-- Barras musicales animadas -->
-    <span class="music-equalizer" aria-hidden="true">
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-    </span>
-
-  </div>
-
-</div>
-
-<!-- ARCHIVO DE AUDIO -->
-<audio id="wedding-audio" preload="none" loop>
-  <source src="audio/cancion.mp3" type="audio/mpeg">
-</audio>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false">☰</button>
-    <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
       <a href="#historia">Nuestra historia</a>
       <a href="#itinerario">Itinerario</a>
       <a href="#vestimenta">Vestimenta</a>
       <a href="#lugares">Ubicación</a>
       <a href="#regalos">Mesa de regalos</a>
-      <a href="#confirmacion" class="nav-rsvp">Confirmar asistencia</a>
+      <a href="#confirmacion" class="nav-rsvp">
+        Confirmar asistencia
+      </a>
     </nav>
+
   </header>
 
   <main>
-    <section id="inicio" class="hero photo-panel" data-photo="portada" aria-label="Portada de la invitación">
+
+    <!-- =====================================
+         PORTADA PRINCIPAL
+    ===================================== -->
+
+    <section
+      id="inicio"
+      class="hero photo-panel"
+      data-photo="portada"
+      aria-label="Portada de la invitación"
+    >
+
       <div class="hero-overlay"></div>
+
       <div class="hero-content">
-        <span class="eyebrow light">CON MUCHO AMOR, TE INVITAMOS A</span>
-        <p class="hero-script">Nuestra boda</p>
-        <h1><span data-name-a>Tu nombre</span><span class="ampersand">&</span><span data-name-b>Su nombre</span></h1>
-        <div class="hero-rule"><span>✦</span></div>
-        <p class="hero-date" data-wedding-date>FECHA POR CONFIRMAR</p>
-        <a href="#confirmacion" class="button button-light">CONFIRMAR ASISTENCIA</a>
+
+        <span class="eyebrow light">
+          CON MUCHO AMOR, TE INVITAMOS A
+        </span>
+
+        <p class="hero-script">
+          Nuestra boda
+        </p>
+
+        <h1>
+          <span data-name-a>Tu nombre</span>
+          <span class="ampersand">&</span>
+          <span data-name-b>Su nombre</span>
+        </h1>
+
+        <div class="hero-rule">
+          <span>✦</span>
+        </div>
+
+        <p class="hero-date" data-wedding-date>
+          FECHA POR CONFIRMAR
+        </p>
+
+        <a
+          href="#confirmacion"
+          class="button button-light"
+        >
+          CONFIRMAR ASISTENCIA
+        </a>
+
       </div>
-      <a class="scroll-cue" href="#bienvenida" aria-label="Desplazarse hacia abajo">↓</a>
-      <span class="photo-hint">Coloca tu foto en images/portada.jpg</span>
+
+      <a
+        class="scroll-cue"
+        href="#bienvenida"
+        aria-label="Desplazarse hacia abajo"
+      >↓</a>
+
+      <span class="photo-hint">
+        Coloca tu foto en images/portada.jpg
+      </span>
+
     </section>
 
-    <section id="bienvenida" class="intro section-pad">
-      <span class="eyebrow">EL COMIENZO DE NUESTRA HISTORIA FAVORITA</span>
-      <div class="flourish" aria-hidden="true">✧ ❦ ✧</div>
-      <h2>El amor nos reunió,<br><em>y queremos celebrarlo contigo.</em></h2>
-      <p>Hay momentos que merecen compartirse con las personas que más queremos. Nos encantaría que formaras parte de este día inolvidable.</p>
-      <p class="signature" data-couple-signature>Tu nombre & Su nombre</p>
+
+    <!-- =====================================
+         BIENVENIDA
+    ===================================== -->
+
+    <section
+      id="bienvenida"
+      class="intro section-pad"
+    >
+
+      <span class="eyebrow">
+        EL COMIENZO DE NUESTRA HISTORIA FAVORITA
+      </span>
+
+      <div class="flourish" aria-hidden="true">
+        ✧ ❦ ✧
+      </div>
+
+      <h2>
+        El amor nos reunió,
+        <br>
+        <em>y queremos celebrarlo contigo.</em>
+      </h2>
+
+      <p>
+        Hay momentos que merecen compartirse con
+        las personas que más queremos.
+        Nos encantaría que formaras parte de
+        este día inolvidable.
+      </p>
+
+      <p class="signature" data-couple-signature>
+        Tu nombre & Su nombre
+      </p>
+
     </section>
 
-    <section class="countdown-section section-pad" aria-labelledby="countdown-heading">
-      <span class="eyebrow">PARA NUESTRO GRAN DÍA</span>
-      <h2 id="countdown-heading" class="script-title">Faltan...</h2>
 
-      <div class="countdown" role="timer"
-          aria-label="Cuenta regresiva para la boda">
+    <!-- =====================================
+         CUENTA REGRESIVA
+    ===================================== -->
+
+    <section
+      class="countdown-section section-pad"
+      aria-labelledby="countdown-heading"
+    >
+
+      <span class="eyebrow">
+        PARA NUESTRO GRAN DÍA
+      </span>
+
+      <h2
+        id="countdown-heading"
+        class="script-title"
+      >
+        Faltan...
+      </h2>
+
+      <div
+        class="countdown"
+        role="timer"
+        aria-label="Cuenta regresiva para la boda"
+      >
 
         <div>
           <strong id="days">00</strong>
@@ -122,7 +253,8 @@
           <span>SEGUNDOS</span>
         </div>
 
-        <!-- ARREGLO FLORAL CENTRAL -->
+        <!-- ARREGLO FLORAL DEL CONTADOR -->
+
         <img
           src="images/florales/flor-contador-central.png"
           alt=""
@@ -132,84 +264,281 @@
 
       </div>
 
-      <p id="countdown-message" class="small-note">Estamos contando los días para verte.</p>
+      <p id="countdown-message" class="small-note">
+        Estamos contando los días para verte.
+      </p>
+
     </section>
 
-    <section id="historia" class="story section-pad">
 
-    <div class="story-image photo-panel" data-photo="historia">
+    <!-- =====================================
+         NUESTRA HISTORIA
+    ===================================== -->
 
-      <span class="photo-hint">
-        Coloca tu foto en images/historia.jpg
-      </span>
+    <section
+      id="historia"
+      class="story section-pad"
+    >
 
-      <!-- Arreglo floral superior izquierdo -->
-      <img
-        src="images/florales/flor-historia-superior-izquierda.png"
-        alt=""
-        aria-hidden="true"
-        class="story-floral-top-left"
+      <div
+        class="story-image photo-panel"
+        data-photo="historia"
       >
 
-    </div>
+        <span class="photo-hint">
+          Coloca tu foto en images/historia.jpg
+        </span>
+
+        <!-- ARREGLO FLORAL SUPERIOR IZQUIERDO -->
+
+        <img
+          src="images/florales/flor-historia-superior-izquierda.png"
+          alt=""
+          aria-hidden="true"
+          class="story-floral-top-left"
+        >
+
+      </div>
+
       <div class="story-copy">
-        <span class="eyebrow">CADA AMOR TIENE SU HISTORIA</span>
-        <h2 class="section-heading">Nuestra <em>historia</em></h2>
+
+        <span class="eyebrow">
+          CADA AMOR TIENE SU HISTORIA
+        </span>
+
+        <h2 class="section-heading">
+          Nuestra <em>historia</em>
+        </h2>
+
         <div class="small-rule"></div>
-        <p>Todo comenzó con un encuentro que terminó convirtiéndose en nuestra aventura favorita.</p>
-        <p>Después de tantos recuerdos, sueños y momentos compartidos, hoy queremos escribir un nuevo capítulo rodeados de nuestra familia y amigos.</p>
-        <p class="handwritten">Lo mejor está por venir...</p>
+
+        <p>
+          Todo comenzó con un encuentro que terminó
+          convirtiéndose en nuestra aventura favorita.
+        </p>
+
+        <p>
+          Después de tantos recuerdos, sueños y
+          momentos compartidos, hoy queremos escribir
+          un nuevo capítulo rodeados de nuestra
+          familia y amigos.
+        </p>
+
+        <p class="handwritten">
+          Lo mejor está por venir...
+        </p>
+
       </div>
+
     </section>
 
 
-<article class="timeline-item">
-  <span class="timeline-icon">✿</span>
-  <time>17:00</time>
-  <div>
-    <h3>Recepción</h3>
-    <p>¡Es momento de celebrar!</p>
-  </div>
-</article>
+    <!-- =====================================
+         ITINERARIO DEL GRAN DÍA
+         RECEPCIÓN ACTUALIZADA A LAS 17:00
+    ===================================== -->
 
-      <span class="eyebrow">UN DÍA PARA RECORDAR</span>
-      <h2 class="section-heading">El <em>gran día</em></h2>
-      <p class="section-intro">Nos reuniremos para disfrutar una tarde y noche llenas de alegría, amor y momentos inolvidables.</p>
+    <section
+      id="itinerario"
+      class="schedule section-pad"
+    >
+
+      <span class="eyebrow">
+        UN DÍA PARA RECORDAR
+      </span>
+
+      <h2 class="section-heading">
+        El <em>gran día</em>
+      </h2>
+
+      <p class="section-intro">
+        Nos reuniremos para disfrutar una tarde
+        y noche llenas de alegría, amor y
+        momentos inolvidables.
+      </p>
+
       <div class="timeline">
-        <article class="timeline-item"><span class="timeline-icon">✿</span><time>18:00</time><div><h3>Recepción</h3><p>¡Es momento de celebrar!</p></div></article>
-        <article class="timeline-item"><span class="timeline-icon">✧</span><time>19:00</time><div><h3>Cena</h3><p>Compartamos una noche especial.</p></div></article>
-        <article class="timeline-item"><span class="timeline-icon">♫</span><time>21:00</time><div><h3>Baile</h3><p>¡Que nunca falte la música!</p></div></article>
+
+        <!-- RECEPCIÓN A LAS 17:00 -->
+
+        <article class="timeline-item">
+
+          <span class="timeline-icon">✿</span>
+
+          <time>17:00</time>
+
+          <div>
+            <h3>Recepción</h3>
+            <p>¡Es momento de celebrar!</p>
+          </div>
+
+        </article>
+
+        <!-- CENA A LAS 19:00 -->
+
+        <article class="timeline-item">
+
+          <span class="timeline-icon">✧</span>
+
+          <time>19:00</time>
+
+          <div>
+            <h3>Cena</h3>
+            <p>Compartamos una noche especial.</p>
+          </div>
+
+        </article>
+
+        <!-- BAILE A LAS 21:00 -->
+
+        <article class="timeline-item">
+
+          <span class="timeline-icon">♫</span>
+
+          <time>21:00</time>
+
+          <div>
+            <h3>Baile</h3>
+            <p>¡Que nunca falte la música!</p>
+          </div>
+
+        </article>
+
       </div>
+
     </section>
 
-    <section id="vestimenta" class="dress section-pad">
-      <span class="eyebrow">CÓDIGO DE VESTIMENTA</span>
-      <h2 class="section-heading">Los <em>detalles</em></h2>
-      <p class="dress-script">Una ocasión especial</p>
-      <p class="dress-intro">Te esperamos con <strong>vestimenta formal</strong>. Aquí encontrarás inspiración para elegir tu look.</p>
+
+    <!-- =====================================
+         CÓDIGO DE VESTIMENTA
+    ===================================== -->
+
+    <section
+      id="vestimenta"
+      class="dress section-pad"
+    >
+
+      <span class="eyebrow">
+        CÓDIGO DE VESTIMENTA
+      </span>
+
+      <h2 class="section-heading">
+        Los <em>detalles</em>
+      </h2>
+
+      <p class="dress-script">
+        Una ocasión especial
+      </p>
+
+      <p class="dress-intro">
+        Te esperamos con
+        <strong>vestimenta formal</strong>.
+        Aquí encontrarás inspiración
+        para elegir tu look.
+      </p>
+
       <div class="dress-carousels">
+
+        <!-- CARRUSEL DE MUJERES -->
+
         <div class="dress-look">
+
           <h3>Mujeres</h3>
-          <p>Inspiración de vestimenta formal</p>
-          <div class="carousel" data-carousel="mujeres" aria-label="Carrusel de inspiración para mujeres">
-            <div class="carousel-stage" data-carousel-stage><div class="carousel-placeholder">Fotografías por agregar</div></div>
-            <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Foto anterior para mujeres">‹</button>
-            <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Foto siguiente para mujeres">›</button>
+
+          <p>
+            Inspiración de vestimenta formal
+          </p>
+
+          <div
+            class="carousel"
+            data-carousel="mujeres"
+            aria-label="Carrusel de inspiración para mujeres"
+          >
+
+            <div
+              class="carousel-stage"
+              data-carousel-stage
+            >
+              <div class="carousel-placeholder">
+                Fotografías por agregar
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-prev"
+              data-carousel-prev
+              aria-label="Foto anterior para mujeres"
+            >‹</button>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-next"
+              data-carousel-next
+              aria-label="Foto siguiente para mujeres"
+            >›</button>
+
           </div>
-          <div class="carousel-dots" data-carousel-dots="mujeres" aria-label="Elegir fotografía de mujeres"></div>
+
+          <div
+            class="carousel-dots"
+            data-carousel-dots="mujeres"
+            aria-label="Elegir fotografía de mujeres"
+          ></div>
+
         </div>
+
+        <!-- CARRUSEL DE HOMBRES -->
+
         <div class="dress-look">
+
           <h3>Hombres</h3>
-          <p>Inspiración de vestimenta formal</p>
-          <div class="carousel" data-carousel="hombres" aria-label="Carrusel de inspiración para hombres">
-            <div class="carousel-stage" data-carousel-stage><div class="carousel-placeholder">Fotografías por agregar</div></div>
-            <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Foto anterior para hombres">‹</button>
-            <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Foto siguiente para hombres">›</button>
+
+          <p>
+            Inspiración de vestimenta formal
+          </p>
+
+          <div
+            class="carousel"
+            data-carousel="hombres"
+            aria-label="Carrusel de inspiración para hombres"
+          >
+
+            <div
+              class="carousel-stage"
+              data-carousel-stage
+            >
+              <div class="carousel-placeholder">
+                Fotografías por agregar
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-prev"
+              data-carousel-prev
+              aria-label="Foto anterior para hombres"
+            >‹</button>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-next"
+              data-carousel-next
+              aria-label="Foto siguiente para hombres"
+            >›</button>
+
           </div>
-          <div class="carousel-dots" data-carousel-dots="hombres" aria-label="Elegir fotografía de hombres"></div>
+
+          <div
+            class="carousel-dots"
+            data-carousel-dots="hombres"
+            aria-label="Elegir fotografía de hombres"
+          ></div>
+
         </div>
 
         <!-- ARREGLO FLORAL CENTRAL DE VESTIMENTA -->
+
         <img
           src="images/florales/flor-vestimenta-central.png"
           alt=""
@@ -219,185 +548,376 @@
         >
 
       </div>
+
+      <!-- COLORES RESERVADOS -->
+
       <div class="reserved-colors">
-        <span class="eyebrow">UNA PEQUEÑA CONSIDERACIÓN</span>
+
+        <span class="eyebrow">
+          UNA PEQUEÑA CONSIDERACIÓN
+        </span>
+
         <h3>Colores reservados</h3>
-        <p>Para que todos luzcamos increíbles, les pedimos evitar los siguientes tonos:</p>
-        <div id="reserved-color-list" class="reserved-color-list" aria-live="polite"></div>
-      </div>
-    </section>
 
-
-<!-- =====================================
-     LUGAR DE NUESTRA CELEBRACIÓN
-===================================== -->
-
-<section id="lugares" class="venues section-pad">
-
-  <h2 class="section-heading">
-    Lugar de nuestra <em>celebración</em>
-  </h2>
-
-  <div class="venue-single">
-
-    <!-- CARRUSEL DE FOTOGRAFÍAS -->
-    <div class="venue-photo-wrap">
-
-      <div
-        class="carousel venue-carousel"
-        data-carousel="lugar"
-        aria-label="Fotografías del lugar de recepción"
-      >
+        <p>
+          Para que todos luzcamos increíbles,
+          les pedimos evitar los siguientes tonos:
+        </p>
 
         <div
-          class="carousel-stage"
-          data-carousel-stage
-        >
-          <div class="carousel-placeholder">
-            Fotografías del lugar por agregar
+          id="reserved-color-list"
+          class="reserved-color-list"
+          aria-live="polite"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         LUGAR DE NUESTRA CELEBRACIÓN
+    ===================================== -->
+
+    <section
+      id="lugares"
+      class="venues section-pad"
+    >
+
+      <h2 class="section-heading">
+        Lugar de nuestra <em>celebración</em>
+      </h2>
+
+      <div class="venue-single">
+
+        <!-- CARRUSEL DE FOTOGRAFÍAS -->
+
+        <div class="venue-photo-wrap">
+
+          <div
+            class="carousel venue-carousel"
+            data-carousel="lugar"
+            aria-label="Fotografías del lugar de recepción"
+          >
+
+            <div
+              class="carousel-stage"
+              data-carousel-stage
+            >
+              <div class="carousel-placeholder">
+                Fotografías del lugar por agregar
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-prev"
+              data-carousel-prev
+              aria-label="Fotografía anterior del lugar"
+            >‹</button>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-next"
+              data-carousel-next
+              aria-label="Fotografía siguiente del lugar"
+            >›</button>
+
           </div>
+
+          <!-- ARREGLO FLORAL INFERIOR DERECHO -->
+
+          <img
+            src="images/florales/flor-recepcion-inferior-derecha.png"
+            alt=""
+            aria-hidden="true"
+            class="venue-floral-bottom-right"
+            loading="lazy"
+          >
+
         </div>
 
-        <!-- Flecha anterior -->
-        <button
-          type="button"
-          class="carousel-arrow carousel-prev"
-          data-carousel-prev
-          aria-label="Fotografía anterior del lugar"
-        >‹</button>
+        <!-- INDICADORES DEL CARRUSEL -->
 
-        <!-- Flecha siguiente -->
-        <button
-          type="button"
-          class="carousel-arrow carousel-next"
-          data-carousel-next
-          aria-label="Fotografía siguiente del lugar"
-        >›</button>
+        <div
+          class="carousel-dots venue-dots"
+          data-carousel-dots="lugar"
+          aria-label="Elegir fotografía de recepción"
+        ></div>
+
+        <!-- INFORMACIÓN DE RECEPCIÓN -->
+
+        <div class="venue-body">
+
+          <span class="eyebrow">
+            NOS VEMOS EN LA FIESTA
+          </span>
+
+          <h3>Recepción</h3>
+
+          <p id="reception-name">
+            La Vista Tepepan
+          </p>
+
+          <p
+            id="reception-address"
+            class="address"
+          >
+            Cda. Av. de Las Torres s/n,
+            Santa María Tepepan,
+            Xochimilco, 16020,
+            Ciudad de México, CDMX, México
+          </p>
+
+          <a
+            id="reception-map"
+            class="text-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            VER UBICACIÓN EN GOOGLE MAPS ↗
+          </a>
+
+        </div>
 
       </div>
 
-      <!-- ARREGLO FLORAL INFERIOR DERECHO -->
-      <img
-        src="images/florales/flor-recepcion-inferior-derecha.png"
-        alt=""
-        aria-hidden="true"
-        class="venue-floral-bottom-right"
-        loading="lazy"
-      >
+      <!-- RECORDATORIO DE CALENDARIO -->
 
-    </div>
+      <div class="calendar-panel">
 
-    <!-- INDICADORES DE FOTOGRAFÍAS -->
-    <div
-      class="carousel-dots venue-dots"
-      data-carousel-dots="lugar"
-      aria-label="Elegir fotografía de recepción"
-    ></div>
+        <span class="eyebrow">
+          GUARDA LA FECHA
+        </span>
 
-    <!-- INFORMACIÓN DE RECEPCIÓN -->
-    <div class="venue-body">
+        <p
+          id="calendar-date-label"
+          class="calendar-date-label"
+          style="display: none;"
+        ></p>
+
+        <button
+          type="button"
+          id="calendar-btn"
+          class="button button-outline"
+        >
+          AGREGAR RECORDATORIO AL CALENDARIO
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         GALERÍA DE FOTOGRAFÍAS
+    ===================================== -->
+
+    <section
+      id="galeria"
+      class="gallery section-pad"
+    >
 
       <span class="eyebrow">
-        NOS VEMOS EN LA FIESTA
+        MOMENTOS QUE ATESORAMOS
       </span>
 
-      <h3>Recepción</h3>
+      <h2 class="section-heading">
+        Nuestra <em>galería</em>
+      </h2>
 
-      <p id="reception-name">
-        La Vista Tepepan
+      <p class="section-intro">
+        Un pequeño vistazo a los recuerdos
+        que nos trajeron hasta aquí.
       </p>
 
-      <p id="reception-address" class="address">
-        Cda. Av. de Las Torres s/n,
-        Santa María Tepepan,
-        Xochimilco, 16020,
-        Ciudad de México, CDMX, México
-      </p>
-
-      <a
-        id="reception-map"
-        class="text-link"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        hidden
-      >
-        VER UBICACIÓN EN GOOGLE MAPS ↗
-      </a>
-
-    </div>
-
-  </div>
-
-  <!-- RECORDATORIO DE CALENDARIO -->
-  <div class="calendar-panel">
-
-    <span class="eyebrow">
-      GUARDA LA FECHA
-    </span>
-
-    <p
-      id="calendar-date-label"
-      class="calendar-date-label"
-      style="display: none;"
-    ></p>
-
-    <button
-      type="button"
-      id="calendar-btn"
-      class="button button-outline"
-    >
-      AGREGAR RECORDATORIO AL CALENDARIO
-    </button>
-
-  </div>
-
-</section>
-    <section id="galeria" class="gallery section-pad">
-      <span class="eyebrow">MOMENTOS QUE ATESORAMOS</span>
-      <h2 class="section-heading">Nuestra <em>galería</em></h2>
-      <p class="section-intro">Un pequeño vistazo a los recuerdos que nos trajeron hasta aquí.</p>
       <div class="gallery-grid">
-        <button type="button" class="gallery-tile photo-panel" data-photo="galeria-1" aria-label="Ver foto 1"><span class="photo-hint">Foto 1</span></button>
-        <button type="button" class="gallery-tile photo-panel" data-photo="galeria-2" aria-label="Ver foto 2"><span class="photo-hint">Foto 2</span></button>
-        <button type="button" class="gallery-tile photo-panel" data-photo="galeria-3" aria-label="Ver foto 3"><span class="photo-hint">Foto 3</span></button>
-        <button type="button" class="gallery-tile photo-panel" data-photo="galeria-4" aria-label="Ver foto 4"><span class="photo-hint">Foto 4</span></button>
-        <button type="button" class="gallery-tile photo-panel" data-photo="galeria-5" aria-label="Ver foto 5"><span class="photo-hint">Foto 5</span></button>
-        <button type="button" class="gallery-tile photo-panel" data-photo="galeria-6" aria-label="Ver foto 6"><span class="photo-hint">Foto 6</span></button>
+
+        <button
+          type="button"
+          class="gallery-tile photo-panel"
+          data-photo="galeria-1"
+          aria-label="Ver foto 1"
+        >
+          <span class="photo-hint">Foto 1</span>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-tile photo-panel"
+          data-photo="galeria-2"
+          aria-label="Ver foto 2"
+        >
+          <span class="photo-hint">Foto 2</span>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-tile photo-panel"
+          data-photo="galeria-3"
+          aria-label="Ver foto 3"
+        >
+          <span class="photo-hint">Foto 3</span>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-tile photo-panel"
+          data-photo="galeria-4"
+          aria-label="Ver foto 4"
+        >
+          <span class="photo-hint">Foto 4</span>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-tile photo-panel"
+          data-photo="galeria-5"
+          aria-label="Ver foto 5"
+        >
+          <span class="photo-hint">Foto 5</span>
+        </button>
+
+        <button
+          type="button"
+          class="gallery-tile photo-panel"
+          data-photo="galeria-6"
+          aria-label="Ver foto 6"
+        >
+          <span class="photo-hint">Foto 6</span>
+        </button>
+
       </div>
+
     </section>
 
-    <section id="regalos" class="gifts section-pad">
-      <span class="eyebrow">UN DETALLE CON AMOR</span>
-      <div class="gifts-illustration" aria-hidden="true">♡</div>
-      <h2 class="section-heading">Mesa de <em>regalos</em></h2>
-      <p class="section-intro">Su presencia es nuestro regalo más especial. Si desean obsequiarnos un detalle, hemos preparado estas opciones con mucho cariño para comenzar nuestra nueva historia juntos.</p>
+
+    <!-- =====================================
+         MESA DE REGALOS
+    ===================================== -->
+
+    <section
+      id="regalos"
+      class="gifts section-pad"
+    >
+
+      <span class="eyebrow">
+        UN DETALLE CON AMOR
+      </span>
+
+      <div
+        class="gifts-illustration"
+        aria-hidden="true"
+      >♡</div>
+
+      <h2 class="section-heading">
+        Mesa de <em>regalos</em>
+      </h2>
+
+      <p class="section-intro">
+        Su presencia es nuestro regalo más especial.
+        Si desean obsequiarnos un detalle,
+        hemos preparado estas opciones con mucho
+        cariño para comenzar nuestra nueva
+        historia juntos.
+      </p>
+
       <div class="gift-links">
-        <a class="gift-store" id="gift-liverpool" href="https://mesaderegalos.liverpool.com.mx/eventodebusqueda" target="_blank" rel="noopener noreferrer" aria-label="Visitar la mesa de regalos en Liverpool">
-          <img src="logos/liverpool.svg" alt="Liverpool" width="230" height="66">
-          <span>VER MESA DE REGALOS ↗</span>
+
+        <!-- LIVERPOOL -->
+
+        <a
+          class="gift-store"
+          id="gift-liverpool"
+          href="https://mesaderegalos.liverpool.com.mx/eventodebusqueda"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visitar la mesa de regalos en Liverpool"
+        >
+
+          <img
+            src="logos/liverpool.svg"
+            alt="Liverpool"
+            width="230"
+            height="66"
+          >
+
+          <span>
+            VER MESA DE REGALOS ↗
+          </span>
+
         </a>
-        <a class="gift-store" id="gift-amazon" href="https://www.amazon.com.mx/wedding" target="_blank" rel="noopener noreferrer" aria-label="Visitar la mesa de regalos en Amazon">
-          <img src="logos/amazon.svg" alt="Amazon" width="230" height="66">
-          <span>VER MESA DE REGALOS ↗</span>
+
+        <!-- AMAZON -->
+
+        <a
+          class="gift-store"
+          id="gift-amazon"
+          href="https://www.amazon.com.mx/wedding"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visitar la mesa de regalos en Amazon"
+        >
+
+          <img
+            src="logos/amazon.svg"
+            alt="Amazon"
+            width="230"
+            height="66"
+          >
+
+          <span>
+            VER MESA DE REGALOS ↗
+          </span>
+
         </a>
+
       </div>
-      <p class="gift-thanks">¡Gracias por formar parte de nuestra historia!</p>
+
+      <p class="gift-thanks">
+        ¡Gracias por formar parte de nuestra historia!
+      </p>
+
     </section>
 
-    <section id="confirmacion" class="rsvp section-pad">
+
+    <!-- =====================================
+         CONFIRMACIÓN DE ASISTENCIA
+    ===================================== -->
+
+    <section
+      id="confirmacion"
+      class="rsvp section-pad"
+    >
+
       <div class="rsvp-card">
-        <span class="eyebrow">SERÁ UN HONOR CONTAR CONTIGO</span>
-        <h2 class="script-title">¿Nos acompañas?</h2>
-        <p>Confirma tu asistencia; tu respuesta quedará registrada para ayudarnos a organizar este día especial.</p>
+
+        <span class="eyebrow">
+          SERÁ UN HONOR CONTAR CONTIGO
+        </span>
+
+        <h2 class="script-title">
+          ¿Nos acompañas?
+        </h2>
+
+        <p>
+          Confirma tu asistencia; tu respuesta
+          quedará registrada para ayudarnos
+          a organizar este día especial.
+        </p>
+
         <form id="rsvp-form">
-          
-          <!-- NOTA IMPORTANTE: EVENTO SOLO ADULTOS -->
+
+          <!-- NOTA IMPORTANTE: SOLO ADULTOS -->
+
           <div class="rsvp-adults-note">
+
             <span class="adults-note-title">
               ✦ NOTA IMPORTANTE ✦
             </span>
-          
+
             <p>
               Con mucho cariño, les informamos que
               nuestra celebración será exclusivamente
@@ -405,105 +925,260 @@
               <strong>No se admiten niños.</strong>
               Agradecemos su comprensión.
             </p>
+
           </div>
 
-          <label for="guest-name">Tu nombre completo</label>
-          <input id="guest-name" name="guestName" type="text" placeholder="Nombre y apellido" autocomplete="name" required maxlength="100">
+          <!-- NOMBRE DEL INVITADO -->
+
+          <label for="guest-name">
+            Tu nombre completo
+          </label>
+
+          <input
+            id="guest-name"
+            name="guestName"
+            type="text"
+            placeholder="Nombre y apellido"
+            autocomplete="name"
+            required
+            maxlength="100"
+          >
+
+          <!-- CONFIRMACIÓN DE ASISTENCIA -->
+
           <fieldset>
-            <legend>¿Asistirás a nuestra boda?</legend>
+
+            <legend>
+              ¿Asistirás a nuestra boda?
+            </legend>
+
             <div class="radio-row">
-              <label><input type="radio" name="attendance" value="Sí, asistiré" required> ¡Sí, asistiré!</label>
-              <label><input type="radio" name="attendance" value="No podré asistir"> No podré asistir</label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="attendance"
+                  value="Sí, asistiré"
+                  required
+                >
+                ¡Sí, asistiré!
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="attendance"
+                  value="No podré asistir"
+                >
+                No podré asistir
+              </label>
+
             </div>
+
           </fieldset>
-          <label for="guest-message">Mensaje para los novios (opcional)</label>
-          <textarea id="guest-message" name="message" rows="3" maxlength="500" placeholder="Escribe algo bonito..."></textarea>
-          <input type="hidden" name="requestId" id="rsvp-request-id" value="">
-          <div class="rsvp-honey" aria-hidden="true"><label for="rsvp-website">No completar este campo</label><input id="rsvp-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
-          <button type="submit" id="rsvp-submit" class="button button-wine">ENVIAR CONFIRMACIÓN</button>
-          <p id="rsvp-status" class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-disclaimer">Tus datos se utilizarán únicamente para administrar las confirmaciones de esta celebración.</p>
+
+          <!-- MENSAJE PARA LOS NOVIOS -->
+
+          <label for="guest-message">
+            Mensaje para los novios (opcional)
+          </label>
+
+          <textarea
+            id="guest-message"
+            name="message"
+            rows="3"
+            maxlength="500"
+            placeholder="Escribe algo bonito..."
+          ></textarea>
+
+          <!-- IDENTIFICADOR INTERNO -->
+
+          <input
+            type="hidden"
+            name="requestId"
+            id="rsvp-request-id"
+            value=""
+          >
+
+          <!-- PROTECCIÓN ANTISPAM -->
+
+          <div
+            class="rsvp-honey"
+            aria-hidden="true"
+          >
+
+            <label for="rsvp-website">
+              No completar este campo
+            </label>
+
+            <input
+              id="rsvp-website"
+              type="text"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            >
+
+          </div>
+
+          <!-- BOTÓN DE CONFIRMACIÓN -->
+
+          <button
+            type="submit"
+            id="rsvp-submit"
+            class="button button-wine"
+          >
+            ENVIAR CONFIRMACIÓN
+          </button>
+
+          <p
+            id="rsvp-status"
+            class="form-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <p class="form-disclaimer">
+            Tus datos se utilizarán únicamente
+            para administrar las confirmaciones
+            de esta celebración.
+          </p>
+
         </form>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer class="footer">
-    <span class="footer-initials" data-initials>N & N</span>
-    <p>Con amor, <span data-couple-signature>Tu nombre & Su nombre</span></p>
 
-<p class="footer-credit">
-  Hecho con amor por
-  <a
-    href="https://wa.me/525544614898"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contactar a Alan Hernández por WhatsApp"
-  >
-    Alan Hernández
-  </a>
-</p>
+  <!-- =====================================
+       PIE DE PÁGINA
+  ===================================== -->
+
+  <footer class="footer">
+
+    <span class="footer-initials" data-initials>
+      N & N
+    </span>
+
+    <p>
+      Con amor,
+      <span data-couple-signature>
+        Tu nombre & Su nombre
+      </span>
+    </p>
+
+    <p class="footer-credit">
+      Hecho con amor por
+
+      <a
+        href="https://wa.me/525544614898"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar a Alan Hernández por WhatsApp"
+      >
+        Alan Hernández
+      </a>
+
+    </p>
+
   </footer>
 
-  <dialog id="photo-dialog" class="photo-dialog" aria-label="Fotografía ampliada">
-    <button type="button" id="close-dialog" class="dialog-close" aria-label="Cerrar fotografía">×</button>
-    <img id="dialog-image" src="" alt="Fotografía de la pareja">
+
+  <!-- =====================================
+       VISOR DE FOTOGRAFÍAS
+  ===================================== -->
+
+  <dialog
+    id="photo-dialog"
+    class="photo-dialog"
+    aria-label="Fotografía ampliada"
+  >
+
+    <button
+      type="button"
+      id="close-dialog"
+      class="dialog-close"
+      aria-label="Cerrar fotografía"
+    >×</button>
+
+    <img
+      id="dialog-image"
+      src=""
+      alt="Fotografía de la pareja"
+    >
+
   </dialog>
 
 
-<!-- POPUP DE BIENVENIDA MUSICAL -->
-<div
-  id="music-welcome"
-  class="music-welcome"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="music-welcome-title"
-  aria-describedby="music-welcome-description"
->
-  <div class="music-welcome-card">
+  <!-- =====================================
+       POPUP DE BIENVENIDA MUSICAL
+  ===================================== -->
 
-    <div class="music-welcome-icon">♫</div>
+  <div
+    id="music-welcome"
+    class="music-welcome"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="music-welcome-title"
+    aria-describedby="music-welcome-description"
+  >
 
-    <span class="music-welcome-label">
-      ANAELI & RUBÉN
-    </span>
+    <div class="music-welcome-card">
 
-    <h2 id="music-welcome-title">
-      Nuestra historia tiene
-      <em>una melodía</em>
-    </h2>
+      <div class="music-welcome-icon">
+        ♫
+      </div>
 
-    <p id="music-welcome-description">
-      Queremos compartir contigo cada detalle
-      de este día tan especial.
-      <br><br>
-      ¿Te gustaría disfrutar nuestra invitación
-      con música?
-    </p>
+      <span class="music-welcome-label">
+        ANAELI & RUBÉN
+      </span>
 
-    <button
-      type="button"
-      id="music-welcome-yes"
-      class="music-welcome-yes"
-    >
-      ▶ &nbsp; Sí, reproducir música
-    </button>
+      <h2 id="music-welcome-title">
+        Nuestra historia tiene
+        <em>una melodía</em>
+      </h2>
 
-    <button
-      type="button"
-      id="music-welcome-no"
-      class="music-welcome-no"
-    >
-      No, gracias
-    </button>
+      <p id="music-welcome-description">
+        Queremos compartir contigo cada
+        detalle de este día tan especial.
 
-    <small>
-      Podrás activar o pausar la música
-      en cualquier momento.
-    </small>
+        <br><br>
+
+        ¿Te gustaría disfrutar nuestra
+        invitación con música?
+      </p>
+
+      <!-- REPRODUCIR MÚSICA -->
+
+      <button
+        type="button"
+        id="music-welcome-yes"
+        class="music-welcome-yes"
+      >
+        ▶ &nbsp; Sí, reproducir música
+      </button>
+
+      <!-- CONTINUAR SIN MÚSICA -->
+
+      <button
+        type="button"
+        id="music-welcome-no"
+        class="music-welcome-no"
+      >
+        No, gracias
+      </button>
+
+      <small>
+        Podrás activar o pausar la música
+        en cualquier momento.
+      </small>
+
+    </div>
 
   </div>
-</div>
 
 </body>
 </html>
