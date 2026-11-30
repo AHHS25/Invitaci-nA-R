@@ -850,3 +850,35 @@ img { display: block; max-width: 100%; }
     max-width: 250px;
   }
 }
+
+
+/* NOTA IMPORTANTE - SOLO ADULTOS */
+
+.rsvp-adults-note {
+  margin: 30px auto 35px;
+  padding: 22px 24px;
+  max-width: 540px;
+  text-align: center;
+  border-top: 1px solid #B7BB88;
+  border-bottom: 1px solid #B7BB88;
+}
+
+.adults-note-title {
+  display: block;
+  color: #651F30;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.rsvp-adults-note p {
+  color: #3E2C22;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.rsvp-adults-note strong {
+  color: #651F30;
+}
