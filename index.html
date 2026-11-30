@@ -98,19 +98,60 @@
     <section class="countdown-section section-pad" aria-labelledby="countdown-heading">
       <span class="eyebrow">PARA NUESTRO GRAN DÍA</span>
       <h2 id="countdown-heading" class="script-title">Faltan...</h2>
-      <div class="countdown" role="timer" aria-label="Cuenta regresiva para la boda">
-        <div><strong id="days">00</strong><span>DÍAS</span></div>
-        <div><strong id="hours">00</strong><span>HORAS</span></div>
-        <div><strong id="minutes">00</strong><span>MINUTOS</span></div>
-        <div><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+
+      <div class="countdown" role="timer"
+          aria-label="Cuenta regresiva para la boda">
+
+        <div>
+          <strong id="days">00</strong>
+          <span>DÍAS</span>
+        </div>
+
+        <div>
+          <strong id="hours">00</strong>
+          <span>HORAS</span>
+        </div>
+
+        <div>
+          <strong id="minutes">00</strong>
+          <span>MINUTOS</span>
+        </div>
+
+        <div>
+          <strong id="seconds">00</strong>
+          <span>SEGUNDOS</span>
+        </div>
+
+        <!-- ARREGLO FLORAL CENTRAL -->
+        <img
+          src="images/florales/flor-contador-central.png"
+          alt=""
+          aria-hidden="true"
+          class="countdown-floral"
+        >
+
       </div>
+
       <p id="countdown-message" class="small-note">Estamos contando los días para verte.</p>
     </section>
 
     <section id="historia" class="story section-pad">
-      <div class="story-image photo-panel" data-photo="historia">
-        <span class="photo-hint">Coloca tu foto en images/historia.jpg</span>
-      </div>
+
+    <div class="story-image photo-panel" data-photo="historia">
+
+      <span class="photo-hint">
+        Coloca tu foto en images/historia.jpg
+      </span>
+
+      <!-- Arreglo floral superior izquierdo -->
+      <img
+        src="images/florales/flor-historia-superior-izquierda.png"
+        alt=""
+        aria-hidden="true"
+        class="story-floral-top-left"
+      >
+
+    </div>
       <div class="story-copy">
         <span class="eyebrow">CADA AMOR TIENE SU HISTORIA</span>
         <h2 class="section-heading">Nuestra <em>historia</em></h2>
@@ -158,6 +199,16 @@
           </div>
           <div class="carousel-dots" data-carousel-dots="hombres" aria-label="Elegir fotografía de hombres"></div>
         </div>
+
+        <!-- ARREGLO FLORAL CENTRAL DE VESTIMENTA -->
+        <img
+          src="images/florales/flor-vestimenta-central.png"
+          alt=""
+          aria-hidden="true"
+          class="dress-floral-center"
+          loading="lazy"
+        >
+
       </div>
       <div class="reserved-colors">
         <span class="eyebrow">UNA PEQUEÑA CONSIDERACIÓN</span>
@@ -167,30 +218,132 @@
       </div>
     </section>
 
-    <section id="lugares" class="venues section-pad">
-      <h2 class="section-heading">Lugar de nuestra <em>celebración</em></h2>
-      <div class="venue-single">
-        <div class="carousel venue-carousel" data-carousel="lugar" aria-label="Fotografías del lugar de recepción">
-          <div class="carousel-stage" data-carousel-stage><div class="carousel-placeholder">Fotografías del lugar por agregar</div></div>
-          <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Fotografía anterior del lugar">‹</button>
-          <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Fotografía siguiente del lugar">›</button>
-        </div>
-        <div class="carousel-dots venue-dots" data-carousel-dots="lugar" aria-label="Elegir fotografía de recepción"></div>
-        <div class="venue-body">
-          <span class="eyebrow">NOS VEMOS EN LA FIESTA</span>
-          <h3>Recepción</h3>
-          <p id="reception-name">Lugar por confirmar</p>
-          <p id="reception-address" class="address">Dirección por confirmar</p>
-          <a id="reception-map" class="text-link" href="#" target="_blank" rel="noopener noreferrer" hidden>VER UBICACIÓN EN GOOGLE MAPS ↗</a>
-        </div>
-      </div>
-      <div class="calendar-panel">
-        <span class="eyebrow">GUARDA LA FECHA</span>
-        <p id="calendar-date-label" class="calendar-date-label" style="display: none;"></p>
-        <button type="button" id="calendar-btn" class="button button-outline">AGREGAR RECORDATORIO AL CALENDARIO</button>
-      </div>
-    </section>
 
+<!-- =====================================
+     LUGAR DE NUESTRA CELEBRACIÓN
+===================================== -->
+
+<section id="lugares" class="venues section-pad">
+
+  <h2 class="section-heading">
+    Lugar de nuestra <em>celebración</em>
+  </h2>
+
+  <div class="venue-single">
+
+    <!-- CARRUSEL DE FOTOGRAFÍAS -->
+    <div class="venue-photo-wrap">
+
+      <div
+        class="carousel venue-carousel"
+        data-carousel="lugar"
+        aria-label="Fotografías del lugar de recepción"
+      >
+
+        <div
+          class="carousel-stage"
+          data-carousel-stage
+        >
+          <div class="carousel-placeholder">
+            Fotografías del lugar por agregar
+          </div>
+        </div>
+
+        <!-- Flecha anterior -->
+        <button
+          type="button"
+          class="carousel-arrow carousel-prev"
+          data-carousel-prev
+          aria-label="Fotografía anterior del lugar"
+        >‹</button>
+
+        <!-- Flecha siguiente -->
+        <button
+          type="button"
+          class="carousel-arrow carousel-next"
+          data-carousel-next
+          aria-label="Fotografía siguiente del lugar"
+        >›</button>
+
+      </div>
+
+      <!-- ARREGLO FLORAL INFERIOR DERECHO -->
+      <img
+        src="images/florales/flor-recepcion-inferior-derecha.png"
+        alt=""
+        aria-hidden="true"
+        class="venue-floral-bottom-right"
+        loading="lazy"
+      >
+
+    </div>
+
+    <!-- INDICADORES DE FOTOGRAFÍAS -->
+    <div
+      class="carousel-dots venue-dots"
+      data-carousel-dots="lugar"
+      aria-label="Elegir fotografía de recepción"
+    ></div>
+
+    <!-- INFORMACIÓN DE RECEPCIÓN -->
+    <div class="venue-body">
+
+      <span class="eyebrow">
+        NOS VEMOS EN LA FIESTA
+      </span>
+
+      <h3>Recepción</h3>
+
+      <p id="reception-name">
+        La Vista Tepepan
+      </p>
+
+      <p id="reception-address" class="address">
+        Cda. Av. de Las Torres s/n,
+        Santa María Tepepan,
+        Xochimilco, 16020,
+        Ciudad de México, CDMX, México
+      </p>
+
+      <a
+        id="reception-map"
+        class="text-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        VER UBICACIÓN EN GOOGLE MAPS ↗
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- RECORDATORIO DE CALENDARIO -->
+  <div class="calendar-panel">
+
+    <span class="eyebrow">
+      GUARDA LA FECHA
+    </span>
+
+    <p
+      id="calendar-date-label"
+      class="calendar-date-label"
+      style="display: none;"
+    ></p>
+
+    <button
+      type="button"
+      id="calendar-btn"
+      class="button button-outline"
+    >
+      AGREGAR RECORDATORIO AL CALENDARIO
+    </button>
+
+  </div>
+
+</section>
     <section id="galeria" class="gallery section-pad">
       <span class="eyebrow">MOMENTOS QUE ATESORAMOS</span>
       <h2 class="section-heading">Nuestra <em>galería</em></h2>

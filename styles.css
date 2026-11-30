@@ -677,3 +677,176 @@ img { display: block; max-width: 100%; }
   outline-offset: 4px;
   border-radius: 2px;
 }
+
+
+/* =====================================
+   FLORES - NUESTRA HISTORIA
+   ESQUINA SUPERIOR IZQUIERDA
+===================================== */
+
+#historia .story-image {
+  position: relative;
+  overflow: visible;
+}
+
+#historia .story-floral-top-left {
+  position: absolute;
+  top: -39px;
+  left: -40px;
+
+  width: clamp(205px, 31vw, 350px);
+  max-width: 65%;
+  height: auto;
+
+  z-index: 3;
+  pointer-events: none;
+
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12));
+}
+
+/* Ajustes para celulares */
+@media (max-width: 768px) {
+  #historia .story-floral-top-left {
+    top: -22px;
+    left: -20px;
+    width: 60%;
+    max-width: 245px;
+  }
+}
+
+
+/* =====================================
+   ARREGLO FLORAL CENTRAL
+   VESTIMENTA MUJERES Y HOMBRES
+===================================== */
+
+#vestimenta .dress-carousels {
+  position: relative;
+  overflow: visible;
+}
+
+/* Flores entre ambos carruseles */
+#vestimenta .dress-floral-center {
+  position: absolute;
+
+  left: 50%;
+  top: 8%;
+
+  width: clamp(155px, 31%, 350px);
+  height: auto;
+  max-height: 70%;
+  object-fit: contain;
+
+  transform: translateX(-50%);
+
+  z-index: 5;
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 8px 12px rgba(0, 0, 0, 0.18)
+  );
+}
+
+/* Ajustes para teléfonos */
+@media (max-width: 768px) {
+  #vestimenta .dress-floral-center {
+    top: 10%;
+    width: clamp(125px, 37%, 255px);
+    max-height: 65%;
+  }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 380px) {
+  #vestimenta .dress-floral-center {
+    top: 12%;
+    width: 125px;
+    max-height: 60%;
+  }
+}
+
+
+/* =====================================
+   ARREGLO FLORAL DEL CONTADOR
+===================================== */
+
+.countdown-section .countdown {
+  position: relative;
+  overflow: visible;
+}
+
+.countdown-section .countdown-floral {
+  position: absolute;
+
+  /* Centro exacto */
+  left: 50%;
+  top: 220%;
+
+  /* Abarca los dos bloques centrales */
+  width: 60%;
+  max-width: 440px;
+  height: auto;
+
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 7px 12px rgba(62, 44, 34, 0.14)
+  );
+}
+
+/* Versión celular */
+@media (max-width: 768px) {
+  .countdown-section .countdown-floral {
+    width: 45%;
+    max-width: 300px;
+    top: 220%;
+  }
+}
+
+/* =====================================
+   FLORES - RECEPCIÓN
+   ESQUINA INFERIOR DERECHA
+===================================== */
+
+/* Permitir que las flores sobresalgan */
+#lugares .venue-single {
+  overflow: visible;
+}
+
+/* Contenedor de la fotografía */
+#lugares .venue-photo-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Arreglo floral */
+#lugares .venue-floral-bottom-right {
+  position: absolute;
+
+  right: -25px;
+  bottom: -50px;
+
+  width: clamp(180px, 36%, 330px);
+  height: auto;
+
+  z-index: 5;
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 8px 12px rgba(0, 0, 0, 0.15)
+  );
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+  #lugares .venue-floral-bottom-right {
+    right: -12px;
+    bottom: -50px;
+
+    width: 43%;
+    max-width: 250px;
+  }
+}

@@ -35,6 +35,123 @@ const wedding = {
 };
 
 /* =============================================================
+   MÚSICA Y POPUP DE BIENVENIDA (INICIALIZACIÓN INDEPENDIENTE)
+   Si otra sección cambia o falta, la ventana no queda bloqueada.
+   ============================================================= */
+function initializeWeddingMusic() {
+  const audio = document.getElementById("wedding-audio");
+  const musicToggle = document.getElementById("music-toggle");
+  const musicControl = document.getElementById("music-control");
+  const welcomePopup = document.getElementById("music-welcome");
+  const welcomeYes = document.getElementById("music-welcome-yes");
+  const welcomeNo = document.getElementById("music-welcome-no");
+
+  function updateMusicUI() {
+    const playing = Boolean(audio && !audio.paused);
+    if (musicControl) musicControl.classList.toggle("is-playing", playing);
+    if (musicToggle) {
+      musicToggle.setAttribute("aria-pressed", String(playing));
+      musicToggle.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+      musicToggle.title = playing ? "Pausar música" : "Reproducir música";
+    }
+  }
+
+  // El botón del encabezado sigue disponible después del popup.
+  if (audio && musicToggle) {
+    musicToggle.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+        } catch (error) {
+          console.error("No se pudo reproducir la canción:", error);
+          alert("No se pudo reproducir la música. Verifica el archivo audio/cancion.mp3");
+        }
+      } else {
+        audio.pause();
+      }
+      updateMusicUI();
+    });
+    audio.addEventListener("play", updateMusicUI);
+    audio.addEventListener("pause", updateMusicUI);
+    audio.addEventListener("ended", updateMusicUI);
+  }
+  updateMusicUI();
+
+  if (!welcomePopup) return;
+
+  // Evita que la ventana quede dentro de un contenedor bloqueado.
+  if (welcomePopup.parentElement !== document.body) {
+    document.body.appendChild(welcomePopup);
+  }
+
+  // Nunca bloquear la página si los botones necesarios no existen.
+  if (!welcomeYes || !welcomeNo) {
+    welcomePopup.hidden = true;
+    console.warn("El popup de música no tiene sus dos botones; se permite continuar.");
+    return;
+  }
+
+  const previousOverflow = document.body.style.overflow;
+  const blockedElements = [...document.body.children].filter(element =>
+    element !== welcomePopup && element.tagName !== "SCRIPT"
+  );
+  const previousInert = blockedElements.map(element => element.inert);
+  blockedElements.forEach(element => { element.inert = true; });
+  document.body.style.overflow = "hidden";
+  welcomeYes.focus();
+
+  function closeMusicWelcome() {
+    welcomePopup.hidden = true;
+    document.body.style.overflow = previousOverflow;
+    blockedElements.forEach((element, index) => {
+      element.inert = previousInert[index];
+    });
+    if (musicToggle) musicToggle.focus();
+  }
+
+  welcomePopup.addEventListener("keydown", event => {
+    if (event.key !== "Tab") return;
+    const buttons = [welcomeYes, welcomeNo];
+    const index = buttons.indexOf(document.activeElement);
+    if (event.shiftKey && index === 0) {
+      event.preventDefault();
+      welcomeNo.focus();
+    } else if (!event.shiftKey && index === 1) {
+      event.preventDefault();
+      welcomeYes.focus();
+    }
+  });
+
+  welcomeYes.addEventListener("click", () => {
+    // Iniciar dentro del clic permite sonido en Safari y otros navegadores.
+    if (audio) {
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(error => console.warn("No se pudo iniciar el audio:", error));
+        }
+      } catch (error) {
+        console.warn("No se pudo iniciar el audio:", error);
+      }
+    }
+    closeMusicWelcome();
+    updateMusicUI();
+  });
+
+  welcomeNo.addEventListener("click", () => {
+    if (audio) audio.pause();
+    closeMusicWelcome();
+    updateMusicUI();
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeWeddingMusic, { once: true });
+} else {
+  initializeWeddingMusic();
+}
+
+/* =============================================================
    IMÁGENES
    Coloca los archivos en la carpeta /images con estos nombres.
    Si faltan imágenes, verás espacios decorativos preparados.
@@ -86,17 +203,20 @@ document.title = `${signature} | Nuestra boda`;
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.getElementById("main-nav");
 function closeMenu() {
+  if (!nav || !toggle) return;
   nav.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-label", "Abrir menú");
 }
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-});
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+if (nav && toggle) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+}
 
 /* Fotos individuales: sin iconos de archivo roto. */
 const loadedPhotos = new Map();
@@ -117,6 +237,7 @@ document.querySelectorAll("[data-photo]").forEach(panel => {
 const counters = ["days", "hours", "minutes", "seconds"].map(id => document.getElementById(id));
 const countdownMessage = document.getElementById("countdown-message");
 function updateCountdown() {
+  if (!countdownMessage || counters.some(element => !element)) return;
   if (!isValidDate(eventDate)) {
     countdownMessage.textContent = "Pronto anunciaremos la fecha.";
     return;
@@ -139,6 +260,12 @@ function initCarousel(root, images, caption) {
   if (!root || !images || !images.length) return;
   const stage = root.querySelector("[data-carousel-stage]");
   const dots = document.querySelector(`[data-carousel-dots="${root.dataset.carousel}"]`);
+  const previousButton = root.querySelector("[data-carousel-prev]");
+  const nextButton = root.querySelector("[data-carousel-next]");
+  if (!stage || !dots || !previousButton || !nextButton) {
+    console.warn("Se omitió un carrusel porque falta parte de su HTML:", root.dataset.carousel);
+    return;
+  }
   stage.replaceChildren();
   const slides = [];
   const buttons = [];
@@ -204,8 +331,8 @@ function initCarousel(root, images, caption) {
     stop();
     if (canAutoplay()) intervalId = window.setInterval(() => changeTo(index + 1), 2000);
   }
-  root.querySelector("[data-carousel-prev]").addEventListener("click", () => changeTo(index - 1, true));
-  root.querySelector("[data-carousel-next]").addEventListener("click", () => changeTo(index + 1, true));
+  previousButton.addEventListener("click", () => changeTo(index - 1, true));
+  nextButton.addEventListener("click", () => changeTo(index + 1, true));
   root.addEventListener("mouseenter", () => { hovered = true; stop(); });
   root.addEventListener("mouseleave", () => { hovered = false; restart(); });
   root.addEventListener("focusin", () => { focused = true; stop(); });
@@ -235,12 +362,12 @@ initCarousel(document.querySelector('[data-carousel="lugar"]'), carouselPhotos.l
 
 /* Colores reservados: solo se mostrarán cuando los novios los definan. */
 const reservedColorsElement = document.getElementById("reserved-color-list");
-if (!wedding.coloresReservados.length) {
+if (reservedColorsElement && !wedding.coloresReservados.length) {
   const text = document.createElement("span");
   text.className = "reserved-color-pending";
   text.textContent = "Colores por confirmar. Pronto compartiremos esta información.";
   reservedColorsElement.append(text);
-} else {
+} else if (reservedColorsElement) {
   wedding.coloresReservados.forEach(item => {
     const chip = document.createElement("span");
     chip.className = "reserved-color-item";
@@ -255,13 +382,22 @@ if (!wedding.coloresReservados.length) {
 }
 
 /* Lugar de recepción y enlace válido a Google Maps. */
-document.getElementById("reception-name").textContent = wedding.recepcion.nombre || "Lugar por confirmar";
-document.getElementById("reception-address").textContent = wedding.recepcion.direccion || "Dirección por confirmar";
+
+const receptionName = document.getElementById("reception-name");
+
+if (receptionName) {
+  receptionName.textContent =
+    wedding.recepcion.nombre || "Lugar por confirmar";
+}
+const receptionAddress = document.getElementById("reception-address");
+if (receptionAddress) {
+  receptionAddress.textContent = wedding.recepcion.direccion || "Dirección por confirmar";
+}
 const receptionLink = document.getElementById("reception-map");
 const mapUrl = wedding.recepcion.mapa || (wedding.recepcion.direccion
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(wedding.recepcion.direccion)}`
   : "");
-if (isHttpsUrl(mapUrl)) { receptionLink.href = mapUrl; receptionLink.hidden = false; }
+if (receptionLink && isHttpsUrl(mapUrl)) { receptionLink.href = mapUrl; receptionLink.hidden = false; }
 
 /* Regalos: enlaces de las listas reales configurables, de inicio portales oficiales. */
 function isHttpsUrl(value) {
@@ -270,6 +406,7 @@ function isHttpsUrl(value) {
 }
 for (const store of ["liverpool", "amazon"]) {
   const link = document.getElementById(`gift-${store}`);
+  if (!link) continue;
   const url = wedding.mesasDeRegalos[store];
   if (isHttpsUrl(url)) link.href = url;
   else { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); }
@@ -277,7 +414,7 @@ for (const store of ["liverpool", "amazon"]) {
 
 /* Calendario: recordatorio 29/01/2027 a las 14:00, hora de Ciudad de México. */
 const calendarLabel = document.getElementById("calendar-date-label");
-if (isValidDate(reminderDate)) {
+if (calendarLabel && isValidDate(reminderDate)) {
   const day = dateFormatter.format(reminderDate);
   const hour = new Intl.DateTimeFormat("es-MX", {
     hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Mexico_City"
@@ -288,7 +425,8 @@ function icsEscape(value) {
   return String(value).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
 function toIcsUtc(date) { return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
-document.getElementById("calendar-btn").addEventListener("click", () => {
+const calendarButton = document.getElementById("calendar-btn");
+if (calendarButton) calendarButton.addEventListener("click", () => {
   if (!isValidDate(reminderDate)) { alert("Configura la fecha del recordatorio en script.js."); return; }
   const reminderEnd = new Date(reminderDate.getTime() + 60 * 60 * 1000);
   const message = `Recordatorio de la boda de ${signature}. La recepción inicia a las 18:00 (hora CDMX).`;
@@ -319,13 +457,15 @@ document.querySelectorAll(".gallery-tile").forEach(tile => {
   tile.addEventListener("click", () => {
     const src = loadedPhotos.get(tile.dataset.photo);
     if (!src) return;
+    if (!dialog || !dialogImage) return;
     dialogImage.src = src;
     dialogImage.alt = tile.getAttribute("aria-label") || "Fotografía";
     dialog.showModal();
   });
 });
-document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+const closeDialogButton = document.getElementById("close-dialog");
+if (dialog && closeDialogButton) closeDialogButton.addEventListener("click", () => dialog.close());
+if (dialog) dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 
 /* =============================================================
    RSVP -> GOOGLE SHEETS (a través de Google Apps Script)
@@ -376,7 +516,7 @@ async function verifySaved(url, requestId) {
   }
   return false;
 }
-rsvpForm.addEventListener("submit", async event => {
+if (rsvpForm && rsvpStatus && rsvpButton && rsvpRequestId) rsvpForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (sending || !rsvpForm.reportValidity()) return;
   const endpoint = String(wedding.googleSheetsWebApp || "").trim();
@@ -384,7 +524,7 @@ rsvpForm.addEventListener("submit", async event => {
     showRsvpStatus("Los novios están terminando de habilitar las confirmaciones. Intenta más tarde.", "error");
     return;
   }
-  if (rsvpForm.elements.website.value) return; // Antispam.
+  if (rsvpForm.elements.website?.value) return; // Antispam.
   // Reusar ID en un reintento: evita duplicar filas.
   rsvpRequestId.value ||= newRequestId();
   const requestId = rsvpRequestId.value;
@@ -413,186 +553,4 @@ rsvpForm.addEventListener("submit", async event => {
     sending = false;
     rsvpButton.disabled = false;
   }
-});
-
-
-/* =====================================
-   REPRODUCTOR MUSICAL DE LA BODA
-===================================== */
-
-const weddingAudio = document.getElementById(
-  "wedding-audio"
-);
-
-const musicToggle = document.getElementById(
-  "music-toggle"
-);
-
-const musicControl = document.getElementById(
-  "music-control"
-);
-
-// Actualiza botón y animación
-function updateMusicUI() {
-
-  const playing = !weddingAudio.paused;
-
-  musicControl.classList.toggle(
-    "is-playing",
-    playing
-  );
-
-  musicToggle.setAttribute(
-    "aria-pressed",
-    String(playing)
-  );
-
-  musicToggle.setAttribute(
-    "aria-label",
-    playing ? "Pausar música" : "Reproducir música"
-  );
-
-  musicToggle.title = playing
-    ? "Pausar música"
-    : "Reproducir música";
-}
-
-// Reproducir o pausar
-musicToggle.addEventListener("click", async () => {
-
-  if (weddingAudio.paused) {
-
-    try {
-      await weddingAudio.play();
-    } catch (error) {
-      console.error(
-        "No se pudo reproducir la canción:",
-        error
-      );
-
-      alert(
-        "No se pudo reproducir la música. " +
-        "Verifica el archivo audio/cancion.mp3"
-      );
-    }
-
-  } else {
-    weddingAudio.pause();
-  }
-
-  updateMusicUI();
-
-});
-
-// Detectar reproducción y pausa
-weddingAudio.addEventListener(
-  "play",
-  updateMusicUI
-);
-
-weddingAudio.addEventListener(
-  "pause",
-  updateMusicUI
-);
-
-weddingAudio.addEventListener(
-  "ended",
-  updateMusicUI
-);
-
-// Estado inicial
-updateMusicUI();
-
-
-/* =====================================
-   POPUP MUSICAL DE BIENVENIDA
-===================================== */
-
-const welcomePopup = document.getElementById(
-  "music-welcome"
-);
-
-const welcomeYes = document.getElementById(
-  "music-welcome-yes"
-);
-
-const welcomeNo = document.getElementById(
-  "music-welcome-no"
-);
-
-// Bloquear la página hasta elegir una opción
-const previousOverflow = document.body.style.overflow;
-
-const blockedElements = [
-  ...document.body.children
-].filter(element =>
-  element !== welcomePopup &&
-  element.tagName !== "SCRIPT"
-);
-
-const previousInert = blockedElements.map(
-  element => element.inert
-);
-
-blockedElements.forEach(element => {
-  element.inert = true;
-});
-
-document.body.style.overflow = "hidden";
-
-welcomeYes.focus();
-
-// Mantener el teclado dentro del popup
-welcomePopup.addEventListener("keydown", event => {
-  if (event.key === "Tab") {
-    const buttons = [welcomeYes, welcomeNo];
-    const current = buttons.indexOf(document.activeElement);
-
-    if (event.shiftKey && current === 0) {
-      event.preventDefault();
-      welcomeNo.focus();
-    } else if (!event.shiftKey && current === 1) {
-      event.preventDefault();
-      welcomeYes.focus();
-    }
-  }
-});
-
-// Cerrar ventana y desbloquear página
-function closeMusicWelcome() {
-  welcomePopup.hidden = true;
-  document.body.style.overflow = previousOverflow;
-
-  blockedElements.forEach((element, index) => {
-    element.inert = previousInert[index];
-  });
-
-  musicToggle.focus();
-}
-
-// Sí: reproducir música
-welcomeYes.addEventListener("click", async () => {
-
-  // Iniciar dentro del clic para permitir audio
-  const playPromise = weddingAudio.play();
-
-  closeMusicWelcome();
-
-  try {
-    await playPromise;
-  } catch (error) {
-    console.error("No se pudo reproducir:", error);
-  }
-
-  updateMusicUI();
-});
-
-// No: continuar sin música
-welcomeNo.addEventListener("click", () => {
-
-  weddingAudio.pause();
-
-  closeMusicWelcome();
-  updateMusicUI();
-
 });
