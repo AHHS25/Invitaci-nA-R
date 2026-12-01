@@ -1927,4 +1927,113 @@ img {
   }
 }
 
+
+/* ARREGLO FLORAL DE BIENVENIDA */
+
+#bienvenida .intro-floral {
+  display: block;
+
+  width: 260px;
+  height: 110px;
+
+  object-fit: cover;
+  object-position: center;
+
+  margin: 5px auto 8px;
+
+  pointer-events: none;
+}
+
+/* ACERCAR EL TÍTULO A LAS FLORES */
+
+#bienvenida h2 {
+  margin-top: 5px;
+}
+
+/* AJUSTES PARA CELULARES */
+
+@media (max-width: 520px) {
+  #bienvenida .intro-floral {
+    width: 210px;
+    height: 90px;
+
+    margin: 5px auto 5px;
+  }
+
+  #bienvenida h2 {
+    margin-top: 0;
+  }
+}
+
+
+/* =====================================
+   ARREGLO FLORAL - MESA DE REGALOS
+===================================== */
+
+#regalos .gifts-floral {
+  display: block;
+
+  width: 320px;
+  max-width: 75%;
+  height: auto;
+
+  margin: 12px auto 8px;
+
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* AJUSTE DEL TÍTULO */
+
+#regalos .section-heading {
+  margin-top: 8px;
+}
+
+/* VERSIÓN PARA CELULARES */
+
+@media (max-width: 520px) {
+  #regalos .gifts-floral {
+    width: 250px;
+    max-width: 80%;
+
+    margin: 10px auto 5px;
+  }
+}
+
+
+/* CRÉDITOS Y CONTACTO DEL DISEÑADOR */
+
+.footer-credit {
+  margin-top: 45px;
+  text-align: center;
+}
+
+.footer-credit p {
+  color: #E8D6D9;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.footer-credit a {
+  display: inline-block;
+  color: #E6C25A;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footer-credit a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.footer-service {
+  display: block;
+  margin-top: 5px;
+  color: #D6BFC5;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
 /* FIN DEL ARCHIVO styles.css */
